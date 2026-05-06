@@ -1,0 +1,41 @@
+﻿<Window x:Class="TuncoverAdmin.Views.ReservationPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Suivi des Réservations" Height="700" Width="1000" WindowStartupLocation="CenterScreen">
+    <Grid Background="#F8F9FC">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Réservations Clients" FontSize="26" FontWeight="Bold" Margin="20" Foreground="#1A237E"/>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="ItemsReservations">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" Margin="10,5" Padding="15" CornerRadius="8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding NomTouriste}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding DateResLabel}" FontSize="11" Foreground="Gray"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding TitreExperience}" VerticalAlignment="Center" Foreground="#3F51B5"/>
+                                <TextBlock Grid.Column="2" Text="{Binding NomArtisan}" VerticalAlignment="Center" FontStyle="Italic"/>
+                                <Border Grid.Column="3" Background="{Binding StatusColor}" Padding="10,5" CornerRadius="10" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Status}" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>

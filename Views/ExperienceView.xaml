@@ -1,0 +1,73 @@
+﻿<Window x:Class="TuncoverAdmin.Views.ExperienceView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expériences Professionnelles" Height="650" Width="900"
+        WindowStartupLocation="CenterScreen" Background="#F8F9FA">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#11224D" Padding="20,15">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="40" Height="40" Background="#D35400" CornerRadius="8" Margin="0,0,15,0">
+                    <TextBlock Text="💼" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20"/>
+                </Border>
+                <StackPanel>
+                    <TextBlock Text="Portefeuille d'Expériences" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="lblArtisanNom" Text="Artisan : Chargement..." Foreground="#A0A0A0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Padding="30" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="listExperiences">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="12" Margin="0,0,0,20" Padding="20">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" Opacity="0.1" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Background="#FFF3E0" Width="70" Height="70" CornerRadius="35">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Annee}" FontWeight="Bold" Foreground="#D35400" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Année" FontSize="10" Foreground="#D35400" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Margin="25,0">
+                                    <TextBlock Text="{Binding Titre}" FontSize="18" FontWeight="SemiBold" Foreground="#11224D"/>
+                                    <TextBlock Text="{Binding Entreprise}" FontSize="14" Foreground="#D35400" Margin="0,5"/>
+                                    <TextBlock Text="{Binding Description}" FontSize="13" Foreground="#666" TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <Button Content="Modifier" Click="BtnModifier_Click" Background="Transparent" Foreground="#11224D" BorderThickness="0"/>
+                                    <Button Content="Supprimer" Click="BtnSupprimer_Click" Background="Transparent" Foreground="#E74C3C" BorderThickness="0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Button Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="30"
+                Width="180" Height="45" Background="#D35400" Foreground="White" 
+                Content="+ Ajouter une expérience" Click="BtnAjouter_Click" BorderThickness="0">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="22"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+    </Grid>
+</Window>

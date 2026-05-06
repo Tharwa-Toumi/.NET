@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "mbXs9dhQ9Sw=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\m\\source\\repos\\TuncoverAdmin\\TuncoverAdmin\\TuncoverAdmin.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\m\\.nuget\\packages\\oracle.manageddataaccess.core\\23.7.0\\oracle.manageddataaccess.core.23.7.0.nupkg.sha512",
+    "C:\\Users\\m\\.nuget\\packages\\system.directoryservices.protocols\\8.0.0\\system.directoryservices.protocols.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
